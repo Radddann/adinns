@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Для тебя ❤️</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:linear-gradient(180deg,#ffb6d9,#ff7eb6);
+      position:relative;
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      width:90%;
+      max-width:800px;
+    }
+
+    h1{
+      color:white;
+      font-size:clamp(35px,6vw,70px);
+      margin-bottom:25px;
+      text-shadow:0 0 20px rgba(255,255,255,0.5);
+    }
+
+    .subtitle{
+      color:white;
+      font-size:clamp(18px,3vw,28px);
+      line-height:1.6;
+      margin-bottom:40px;
+      opacity:0.9;
+    }
+
+    .buttons{
+      position:relative;
+      width:100%;
+      height:220px;
+    }
+
+    button{
+      border:none;
+      border-radius:20px;
+      padding:18px 40px;
+      font-size:clamp(20px,4vw,32px);
+      cursor:pointer;
+      position:absolute;
+      transition:0.15s;
+      font-weight:bold;
+    }
+
+    #yesBtn{
+      background:white;
+      color:#ff4f8b;
+      left:25%;
+      top:80px;
+      box-shadow:0 0 30px rgba(255,255,255,0.7);
+    }
+
+    #yesBtn:hover{
+      transform:scale(1.08);
+    }
+
+    #noBtn{
+      background:#ff4f8b;
+      color:white;
+      left:55%;
+      top:80px;
+    }
+
+    #success{
+      display:none;
+      animation:show 1s ease;
+    }
+
+    #success h2{
+      color:white;
+      font-size:clamp(40px,7vw,80px);
+      margin-top:20px;
+      margin-bottom:20px;
+    }
+
+    #success p{
+      color:white;
+      font-size:clamp(20px,4vw,32px);
+      margin:12px 0;
+    }
+
+    #girlPhoto{
+      width:min(300px,75vw);
+      height:min(300px,75vw);
+      object-fit:cover;
+      border-radius:50%;
+      border:8px solid white;
+      box-shadow:0 0 40px rgba(255,255,255,0.8);
+      animation:glow 2s infinite alternate;
+    }
+
+    .heart{
+      position:absolute;
+      color:white;
+      animation:floatUp linear forwards;
+      pointer-events:none;
+    }
+
+    .particle{
+      position:absolute;
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      animation:explode 1s forwards;
+      pointer-events:none;
+    }
+
+    @keyframes explode{
+      to{
+        transform:
+          translate(
+            calc(300px * var(--x)),
+            calc(300px * var(--y))
+          )
+          scale(0);
+
+        opacity:0;
+      }
+    }
+
+    @keyframes floatUp{
+      from{
+        transform:translateY(100vh);
+        opacity:0;
+      }
+
+      to{
+        transform:translateY(-120vh);
+        opacity:1;
+      }
+    }
+
+    @keyframes glow{
+      from{
+        box-shadow:0 0 20px white;
+      }
+
+      to{
+        box-shadow:0 0 60px white;
+      }
+    }
+
+    @keyframes show{
+      from{
+        opacity:0;
+        transform:scale(0.7);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    @media(max-width:600px){
+
+      .buttons{
+        height:300px;
+      }
+
+      #yesBtn{
+        left:12%;
+      }
+
+      #noBtn{
+        left:58%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- МУЗЫКА -->
+  <audio id="music" preload="auto">
+    <source src="ocean-eyes.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+
+    <div id="questionBlock">
+
+      <h1>
+        Ты пойдешь со мной на свидание? ❤️
+      </h1>
+
+      <div class="subtitle">
+        No fair... <br>
+        You really know how to make me cry <br>
+        When you give me those ocean eyes 🌊
+      </div>
+
+      <div class="buttons">
+
+        <button id="yesBtn">
+          Да 💖
+        </button>
+
+        <button id="noBtn">
+          Нет 😢
+        </button>
+
+      </div>
+
+    </div>
+
+    <div id="success">
+
+      <!-- ФОТО -->
+      <img
+        id="girlPhoto"
+        src="adina.jpg"
+        alt="photo"
+      >
+
+      <h2>
+        УРААА ❤️
+      </h2>
+
+      <p>
+        📅 Дата: 10 июня
+      </p>
+
+      <p>
+        ⏰ Время: 19:30
+      </p>
+
+      <p>
+        📍 Место: Кофейня и прогулка
+      </p>
+
+      <p style="margin-top:25px;">
+        Fallin' into your ocean eyes 🌊
+      </p>
+
+    </div>
+
+  </div>
+
+<script>
+
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const success = document.getElementById("success");
+  const questionBlock = document.getElementById("questionBlock");
+  const music = document.getElementById("music");
+
+  // УБЕГАЮЩАЯ КНОПКА
+  noBtn.addEventListener("mouseenter", () => {
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+  });
+
+  // НАЖАТИЕ ДА
+  yesBtn.addEventListener("click", () => {
+
+    questionBlock.style.display = "none";
+    success.style.display = "block";
+
+    // МУЗЫКА
+    music.pause();
+
+    // МОМЕНТ ТРЕКА
+    music.currentTime = 42;
+
+    music.volume = 1;
+
+    music.play()
+      .then(() => {
+        console.log("Музыка играет");
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+
+    // ВЗРЫВ
+    for(let i = 0; i < 150; i++){
+
+      const particle = document.createElement("div");
+
+      particle.classList.add("particle");
+
+      particle.style.left = "50%";
+      particle.style.top = "50%";
+
+      particle.style.background =
+        `hsl(${Math.random()*360},100%,80%)`;
+
+      particle.style.setProperty("--x", Math.random()*2 - 1);
+      particle.style.setProperty("--y", Math.random()*2 - 1);
+
+      document.body.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      },1000);
+    }
+
+  });
+
+  // СЕРДЕЧКИ
+  function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+      (Math.random() * 25 + 15) + "px";
+
+    heart.style.animationDuration =
+      (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    },7000);
+  }
+
+  setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
